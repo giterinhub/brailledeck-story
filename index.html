@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turning Curiosity Into Raised Dots: The Story Behind BrailleDeck</title>
+  <meta name="description" content="How a simple October experiment with a Braille typewriter grew into a free, accessible web app where sighted and blind readers can explore Braille text, Swiss Standard German shorthand, tactile math, and piano music side by side.">
+  <link rel="canonical" href="https://giterinhub.github.io/brailledeck-story/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231d4ed8%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%279%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2716%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2723%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%279%27%20r%3D%272.5%27%20fill%3D%27%2393c5fd%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2716%27%20r%3D%272.5%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2721%27%20cy%3D%2723%27%20r%3D%272.5%27%20fill%3D%27%2393c5fd%27%2F%3E%3C%2Fsvg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BrailleDeck">
+  <meta property="og:title" content="Turning Curiosity Into Raised Dots: The Story Behind BrailleDeck">
+  <meta property="og:description" content="How a simple October experiment with a Braille typewriter grew into a free, accessible web app where sighted and blind readers can explore Braille text, Swiss Standard German shorthand, tactile math, and piano music side by side.">
+  <meta property="og:url" content="https://giterinhub.github.io/brailledeck-story/">
+  <meta property="og:image" content="https://giterinhub.github.io/brailledeck-story/images/01_text_alphabet_light.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="BrailleDeck warm cream life-size A4 Braille paper preview with aligned printed letters above each Braille cell">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turning Curiosity Into Raised Dots: The Story Behind BrailleDeck">
+  <meta name="twitter:description" content="How a simple October experiment with a Braille typewriter grew into a free, accessible web app where sighted and blind readers can explore Braille text, Swiss Standard German shorthand, tactile math, and piano music side by side.">
+  <meta name="twitter:image" content="https://giterinhub.github.io/brailledeck-story/images/01_text_alphabet_light.png">
+  <style>
+    :root {
+      --bg: #fbfaf6;
+      --surface: #ffffff;
+      --ink: #1d1c1a;
+      --ink-muted: #5a5750;
+      --rule: #e6e0d4;
+      --frame-border: #dfd8c8;
+      --code-bg: #f1ede4;
+      --quote-bg: #f6f2e8;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --btn-fg: #ffffff;
+      --shadow: 0 8px 28px rgba(29, 28, 26, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151513;
+        --surface: #1e1d1a;
+        --ink: #eceae4;
+        --ink-muted: #aba69b;
+        --rule: #2f2d27;
+        --frame-border: #35322b;
+        --code-bg: #26241f;
+        --quote-bg: #201e1a;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --btn-fg: #111827;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Charter, Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      line-height: 1.74;
+      overflow-x: hidden;
+    }
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+    }
+    .topbar-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-dots {
+      display: inline-grid;
+      grid-template-columns: repeat(2, 5px);
+      gap: 2.5px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      background: var(--accent);
+    }
+    .brand-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--btn-fg);
+      opacity: 0.95;
+    }
+    .brand-dots span.dim { opacity: 0.45; }
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--btn-fg);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: background 0.15s ease;
+    }
+    .launch-btn:hover, .launch-btn:focus-visible {
+      background: var(--accent-hover);
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 44px 24px 88px;
+    }
+    article {
+      overflow-wrap: break-word;
+    }
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin: 0 0 0.65em;
+      color: var(--ink);
+    }
+    .lead {
+      font-size: 1.15rem;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin: 0 0 1.4em;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(1.38rem, 2.8vw, 1.68rem);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.015em;
+      margin: 2.1em 0 0.6em;
+      color: var(--ink);
+    }
+    h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(1.14rem, 2.2vw, 1.32rem);
+      font-weight: 700;
+      line-height: 1.32;
+      margin: 1.85em 0 0.55em;
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 1.1em;
+    }
+    ul {
+      margin: 0.4em 0 1.3em;
+      padding-left: 1.45em;
+    }
+    li {
+      margin: 0.55em 0;
+    }
+    blockquote {
+      margin: 1.4em 0;
+      padding: 0.85em 1.25em;
+      border-left: 3.5px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 0 8px 8px 0;
+    }
+    blockquote p {
+      margin: 0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--code-bg);
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      color: var(--accent-hover);
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 2.3em 0;
+    }
+    figure {
+      margin: 2em 0;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--frame-border);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+    }
+    figcaption {
+      margin-top: 0.72em;
+      padding: 0 6px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      body { font-size: 17.5px; line-height: 1.68; }
+      .topbar-inner { padding: 12px 16px; }
+      main { padding: 28px 16px 64px; }
+      figure { margin: 1.5em 0; }
+      figure img { border-radius: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://brailledeck.cloud.run" rel="noopener noreferrer">
+        <span class="brand-dots" aria-hidden="true"><span></span><span class="dim"></span><span></span><span></span><span></span><span class="dim"></span></span>
+        <span>BrailleDeck</span>
+      </a>
+      <a class="launch-btn" href="https://brailledeck.cloud.run" rel="noopener noreferrer">Launch BrailleDeck</a>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h1>Turning Curiosity Into Raised Dots: The Story Behind BrailleDeck</h1>
+      <p class="lead"><em>How a simple October experiment with a Braille typewriter grew into a free, accessible web app where sighted and blind readers can explore Braille text, Swiss Standard German shorthand, tactile math, and piano music side by side.</em></p>
+      <hr>
+      <h2>The Spark in October</h2>
+      <p>It started in October with a simple, tactile question: <em>if you have an electric Braille typewriter sitting on a desk next to a laptop, can you type an ordinary English sentence and watch real, readable Braille dots come off the paper?</em></p>
+      <p>Using <strong>Antigravity</strong> to explore and prototype ideas (part of the journey behind a talk for <strong>Google Developer Group Cloud Zürich</strong>), that small curiosity quickly turned into a moment you do not forget. A single sheet of thick paper slid into the rear slot, a gentle confirmation beep sounded, and seconds later the embossing head tapped out a rhythmic line of crisp, raised dots. Running fingertips across the finished sheet felt completely different from looking at pixels on a screen. Words suddenly had weight, texture, and physical presence.</p>
+      <p>Once that first sentence worked, a much bigger question followed almost immediately: <em>why stop at a one-off demo when so many people (teachers, parents, musicians, students, and curious sighted friends) have never had an easy way to actually see how Braille works?</em></p>
+      <hr>
+      <h2>The Realization: Braille Is Far More Clever Than Most People Think</h2>
+      <p>Unless you have learned Braille yourself or supported someone who reads it, Braille often looks like an impenetrable scatter of dots. Yet the moment you see it lined up beside everyday letters, something wonderful clicks into place.</p>
+      <p>Louis Braille&#x27;s six-dot cell is built on remarkable symmetry and logic:</p>
+      <ul>
+        <li><strong>One pattern unlocks the whole alphabet.</strong> The first ten letters (<code>A</code> through <code>J</code>) use only the top four dots. Add a single bottom-left dot and you get <code>K</code> through <code>T</code>. Add the bottom-right dot as well and you get <code>U</code> through <code>Z</code>. Once you see the pattern, it stops feeling mysterious and starts feeling ingenious.</li>
+        <li><strong>Languages shape their own Braille.</strong> Unified English Braille (<code>UEB</code>) and Swiss Standard German Braille (<code>SBS</code>) share the same six-dot foundation, yet they solve real linguistic needs differently. English uses a two-cell prefix before a vowel to show an umlaut, while German gives <code>ä</code>, <code>ö</code>, and <code>ü</code> their own single dedicated cells, plus compact single-cell signs for everyday sound groups like <code>sch</code>, <code>ch</code>, <code>st</code>, and <code>ei</code>.</li>
+        <li><strong>Reading speed matters.</strong> Because raised dots take up much more physical space on a sheet of paper than printed ink, Swiss Standard German Braille comes in three distinct levels: letter-for-letter <strong>Basisschrift</strong> for beginners, everyday <strong>Vollschrift</strong> with eight common sound groups, and <strong>Kurzschrift</strong>, a full shorthand system where common words and syllables collapse into single cells, shrinking an entire book by roughly a third.</li>
+        <li><strong>Even capitalization has a thoughtful twist.</strong> In school Braille (<strong>Schulschrift</strong>), every German noun and sentence opening carries a capital sign so students learn standard spelling. In adult German Braille books (<strong>Literatur</strong>), ordinary capital signs are intentionally omitted so fingers can glide faster across the page without pausing before every single noun.</li>
+        <li><strong>Music and mathematics are tactile too.</strong> Braille does not stop at stories. The very same six-dot cell encodes equations, fractions, square roots, musical pitches, rhythms, chords, and separate right-hand and left-hand piano parts, allowing blind students and musicians to solve math and perform music independently.</li>
+      </ul>
+      <p>Most sighted people never encounter any of this simply because there has rarely been a friendly, visual place to explore it without specialized training.</p>
+      <hr>
+      <h2>How BrailleDeck Was Born</h2>
+      <p><strong>BrailleDeck</strong> was built to be that welcoming bridge: a clean, distraction-free workspace that runs directly in a browser on Mac, Windows, Chromebook, tablet, or phone, speaks aloud cleanly in English and German, works smoothly with screen readers, and prepares genuine single-page A4 Braille sheets ready for embossing or crisp black-and-white ink companion printing.</p>
+      <h3>Seeing Real-Size Warm A4 Braille Beside Every Word</h3>
+      <p>Open BrailleDeck and you immediately see two things together: an inviting, auto-expanding typing box at the top with the cursor already blinking and ready to type, and an authentic, warm cream life-size A4 sheet of Braille paper directly beneath it.</p>
+      <p>Every printed letter sits right above the exact raised dot cell (or cells) it produces on paper. You can switch between <strong>ABC + Braille</strong> (to see every letter lined up over its dots) and <strong>Braille Only</strong> (to view the pure tactile page exactly as it will emboss), without the Braille spacing shifting by even a millimeter. Smart word-wrapping keeps whole words and capital signs intact across the 30-cell-wide, 25-line A4 sheet.</p>
+      <p>For everyday home and classroom use, BrailleDeck also includes an interactive <strong>Visual Perkins 6-Key Brailler</strong> strip. Both blind Brailler typists and curious learners can press six home-row keys (<code>S D F</code> for dots 3-2-1 on the left hand, <code>J K L</code> for dots 4-5-6 on the right hand, plus the Spacebar) and watch each key light up alongside a live six-dot Braille cell. One click on <strong>Print Ink Companion</strong> formats a clean, ink-saving black-on-white A4 copy for any regular home printer so sighted parents and teachers can read side by side with an embossed sheet.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/01_text_alphabet_light.png" alt="BrailleDeck warm cream life-size A4 Braille paper preview with aligned printed letters above each Braille cell, Perkins 6-Key chord toggle, and Print Ink Companion button" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck warm cream life-size A4 Braille paper preview with aligned printed letters above each Braille cell, Perkins 6-Key chord toggle, and Print Ink Companion button</figcaption>
+      </figure>
+      <h3>Learning by Clicking Uniform Tactile Braille Blocks</h3>
+      <p>Instead of only typing on a keyboard, you can also explore <strong>The Braille Alphabet</strong> directly on screen. Every tactile block (single-cell letters, German umlauts, sound groups, and two-cell punctuation marks alike) is drawn at the exact same clear, uniform cell size. Click a block or move across the grid with arrow keys to build words one symbol at a time and hear both its English and German dot description read aloud.</p>
+      <p>Working <strong>Shift (<code>CAP</code>)</strong>, <strong>All Caps (<code>CAPS</code>)</strong>, and <strong>Number Mode (<code>#</code>)</strong> tiles behave just like real Braille indicators: tap <code>CAP</code> before a letter to capitalize it, toggle <code>CAPS</code> for an all-caps word, or switch on <code>#</code> to turn the first row (<code>A</code>–<code>J</code>) into digits <code>1</code>–<code>0</code>.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/06_braille_alphabet_matrix.png" alt="BrailleDeck interactive tactile Braille Alphabet and punctuation blocks with uniform cell sizing and Shift active" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck interactive tactile Braille Alphabet and punctuation blocks with uniform cell sizing and Shift active</figcaption>
+      </figure>
+      <h3>Comparing English, Swiss Standard German, and the Magic of <code>Kurzschrift</code></h3>
+      <p>One of the most eye-opening ways to understand Braille is to compare standards on the exact same sentence. Switch smoothly on a single steady toolbar between <strong>English (UEB)</strong> and <strong>Swiss Standard German (SBS)</strong>. Inside Swiss Standard German, jump effortlessly between <strong>Basisschrift</strong>, <strong>Vollschrift</strong>, and <strong>Kurzschrift</strong>, or compare them word by word right below the page.</p>
+      <p>Take a single everyday German sentence:</p>
+      <blockquote><p><em>&quot;Es war einmal ein Mädchen, das gerne Klavier spielte, Bücher las und Geschichten hörte.&quot;</em></p></blockquote>
+      <ul>
+        <li>In <strong>Basisschrift</strong> (spelled letter by letter), it takes <strong>89 Braille cells</strong> across 4 lines.</li>
+        <li>In <strong>Vollschrift</strong> (using the 8 everyday sound groups), it drops to <strong>81 cells</strong> across 3 lines.</li>
+        <li>In <strong>Kurzschrift</strong> (German Grade 2 shorthand), common words like <em>Es</em>, <em>war</em>, <em>einmal</em>, <em>ein</em>, <em>das</em>, <em>spielte</em>, <em>und</em>, and <em>Geschichten</em> contract into compact signs, shrinking the exact same sentence down to <strong>60 cells</strong>, nearly <strong>a third shorter</strong>!</li>
+      </ul>
+      <p>In high-contrast <strong>Dark Mode</strong>, those contractions stand out clearly right above their corresponding dots so sighted learners, parents, and teachers can see exactly how shorthand saves space on the page. When switching to <strong>Literatur</strong> (adult book Braille), the printed letters above uncapped Braille cells truthfully turn lowercase so what you see matches what fingertips feel.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/05_dark_mode_swiss_german.png" alt="BrailleDeck high-contrast Dark Mode displaying Swiss Standard German Kurzschrift contracted Braille on a true-to-scale A4 sheet" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck high-contrast Dark Mode displaying Swiss Standard German Kurzschrift contracted Braille on a true-to-scale A4 sheet</figcaption>
+      </figure>
+      <h3>A 6-Dot Reverse Decoder &amp; Interactive Lookup Card</h3>
+      <p>Every parent or teacher helping a Braille reader has had the same moment: looking at an unfamiliar raised symbol on a page and wondering, <em>&quot;Wait, what sign is that?&quot;</em></p>
+      <p>BrailleDeck&#x27;s <strong>Vollschrift &amp; Kurzschrift</strong> tab puts the answer right at your fingertips. At the top sits an interactive <strong>6-Dot Reverse Tactile Decoder</strong>: simply tap the dots you see on paper (<code>1–3</code> on the left, <code>4–6</code> on the right), and BrailleDeck immediately tells you what that pattern means across English text, German Basisschrift and Vollschrift, German Kurzschrift shorthand, Braille Music, and Braille Math.</p>
+      <p>Right beneath it lives the complete interactive Swiss Standard German <strong>Vollschrift</strong> chart, organized in Louis Braille&#x27;s classic 10-letter rows (<code>A–J</code>, <code>K–T</code>, <code>U–Z</code> with <code>W</code> aligned cleanly beneath <code>J</code> and <code>T</code>), all eight sound groups on one row, and a clear <strong>Schulschrift vs. Literatur</strong> guide, alongside a searchable <strong>Kurzschrift</strong> card where any entry can be spoken aloud in natural German and tried on an A4 page with one click.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/09_lookup_card_vollschrift_kurzschrift.png" alt="BrailleDeck 6-dot reverse tactile decoder and Vollschrift and Kurzschrift interactive lookup card" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck 6-dot reverse tactile decoder and Vollschrift and Kurzschrift interactive lookup card</figcaption>
+      </figure>
+      <h3>Tactile School Math: Spoken Aloud and Ready for Paper</h3>
+      <p>Math is often where sighted parents and teachers feel least sure how to help with Braille. BrailleDeck&#x27;s <strong>Braille Math</strong> workspace bridges that gap cleanly, supporting both <strong>English UEB Math</strong> and <strong>German School Math</strong> side by side.</p>
+      <p>Type an arithmetic problem, fraction, power, or square root, or load one of four built-in school worksheets (<em>Addition &amp; Subtraction</em>, <em>Times Tables</em>, <em>Fractions &amp; Decimals</em>, and <em>Algebra &amp; Geometry</em>). Watch every equation appear on warm life-size A4 paper with each math symbol lined up directly above its Braille dots, compare English and German Braille line by line, click <strong>Read Math Aloud</strong> to hear natural spoken mathematics (<em>&quot;three plus four equals seven&quot;</em> or <em>&quot;drei plus vier gleich sieben&quot;</em>), print a clean black-on-white <strong>Ink Companion</strong> sheet, or build expressions by clicking spacious, uniform tactile math cards.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/10_braille_math_studio.png" alt="BrailleDeck Braille Math tab showing a warm cream A4 Algebra worksheet and English versus German math comparison" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck Braille Math tab showing a warm cream A4 Algebra worksheet and English versus German math comparison</figcaption>
+      </figure>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/11_math_symbols_grid.png" alt="BrailleDeck tactile Braille Math symbols grid with uniform, clearly spaced multi-cell math cards" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck tactile Braille Math symbols grid with uniform, clearly spaced multi-cell math cards</figcaption>
+      </figure>
+      <h3>Hearing Your Page, and Reading Music by Touch</h3>
+      <p>Accessibility is woven into every corner of BrailleDeck. Blind and low-vision users can navigate comfortably with <strong>VoiceOver</strong>, <strong>NVDA</strong>, or <strong>JAWS</strong> using clear landmarks and keyboard shortcuts, or switch on the built-in voice reader to hear English and German passages spoken naturally in the right language without distracting clutter.</p>
+      <p>And then there is the music.</p>
+      <p>In the <strong>Sheet Music &amp; Braille</strong> songbook, six curated two-hand piano pieces (<em>Last Christmas</em>, <em>Ode to Joy</em>, <em>Twinkle, Twinkle, Little Star</em>, <em>Alle meine Entchen</em>, <em>Frère Jacques</em>, and <em>All I Want for Christmas Is You</em>) appear on a classic Treble and Bass <strong>Grand Staff</strong> synchronized note for note with <strong>Bar-over-Bar Braille Music</strong>. Click any note on the staff or any Braille music cell below it to hear a warm concert grand piano play that exact note from the very first keypress while both lanes highlight in lockstep. You can listen to both hands together, or practice right hand and left hand separately.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/03_sheet_music_songbook.png" alt="BrailleDeck Sheet Music Songbook showing Last Christmas on a linked Treble and Bass Grand Staff synchronized with Bar-over-Bar Braille Music" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck Sheet Music Songbook showing Last Christmas on a linked Treble and Bass Grand Staff synchronized with Bar-over-Bar Braille Music</figcaption>
+      </figure>
+      <h3>Playing Your Laptop Keyboard Like a Piano</h3>
+      <p>What if you want to write your own melody, or transcribe a short piano exercise for a student, without learning complex music notation software?</p>
+      <p>Open the <strong>Piano Recorder</strong>, and your ordinary laptop keyboard immediately becomes a two-octave piano. Because keys follow physical finger positions rather than printed key labels, the layout feels completely identical whether you type on a <strong>US QWERTY</strong> keyboard or a <strong>Swiss QWERTZ</strong> keyboard.</p>
+      <p>Play naturally in <strong>Live Record</strong> mode (even fast, rhythmic passages with quick sixteenth notes) and watch your melody turn into double-beamed sheet music and Braille music automatically. You can record the right hand first, then turn on the <strong>Overdub Guide</strong> to hear your melody back while you record the left-hand accompaniment. Or switch to <strong>Step-Input</strong> mode to enter notes and chords at your own unhurried pace with spoken confirmation after every note. Signing in optionally with Google lets you save your own recorded songs and pick them up again on another computer.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/04_piano_recorder.png" alt="BrailleDeck PC-Keyboard Piano Recorder capturing live two-hand melodies onto a dynamic Grand Staff and Braille Music" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck PC-Keyboard Piano Recorder capturing live two-hand melodies onto a dynamic Grand Staff and Braille Music</figcaption>
+      </figure>
+      <p>Right below every song or custom recording, the warm cream life-size A4 Braille Music preview opens automatically with <strong>Notes + Braille</strong> turned on. Compact note names, hand signs, octaves, and rhythms stack neatly above their exact Braille dot patterns, keeping true physical Braille spacing completely unstretched so sighted teachers and musicians can verify every bar at a glance, or click <strong>Print Companion</strong> to print a clean single-page black-and-white ink sheet.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/08_music_a4_notes_braille.png" alt="BrailleDeck warm cream life-size A4 Embossed Music layout showing stacked note labels directly above unstretched Braille music cells and Print Companion button" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck warm cream life-size A4 Embossed Music layout showing stacked note labels directly above unstretched Braille music cells and Print Companion button</figcaption>
+      </figure>
+      <h3>From Screen to Paper, Step by Step</h3>
+      <p>When a page of text, math, or music is ready, one shortcut opens the <strong>Send to Braille Embosser</strong> drawer. BrailleDeck checks that your page fits cleanly inside one A4 sheet, lets you export standard Braille files to share or archive, or connect directly to a plugged-in embosser from Chrome or Edge on a desktop computer.</p>
+      <p>For users printing on a <strong>Brailletec Elotype 5</strong>, the drawer walks gently through every physical step: loading heavyweight A4 Braille paper with the clamping lever, listening for the single confirmation beep once the page arrives, and pressing the simple two-step <code>#</code> then <code>d</code> key combination shown on an interactive diagram of the front Braille keyboard. It also works seamlessly with generic standard Braille embossers using the universal <code>.brf</code> format.</p>
+      <figure>
+        <img src="https://giterinhub.github.io/brailledeck-story/images/02_print_drawer_guide.png" alt="BrailleDeck guided Send to Braille Embosser drawer with step-by-step paper loading and physical key diagram" width="1440" height="900" decoding="async">
+        <figcaption>BrailleDeck guided Send to Braille Embosser drawer with step-by-step paper loading and physical key diagram</figcaption>
+      </figure>
+      <hr>
+      <h2>Standing on the Shoulders of Accessibility Tools</h2>
+      <p>BrailleDeck is not trying to replace the extraordinary professional tools that the blindness community has built and trusted for decades.</p>
+      <p>Full-scale book publishing, advanced university math, and conservatory-grade music transcription rightly belong to dedicated workhorses like <strong>Liblouis</strong>, <strong>BrailleBlaster</strong>, <strong>Sao Mai Braille</strong>, <strong>MuseScore</strong>, and <strong>Duxbury DBT</strong>, paired with everyday screen readers like <strong>VoiceOver</strong>, <strong>NVDA</strong>, and <strong>JAWS</strong>.</p>
+      <p>BrailleDeck was created to sit warmly beside them, filling the gap for those everyday, human moments:</p>
+      <ul>
+        <li>A sighted friend or family member writing a birthday card, pantry label, or short story in Braille, and printing a clean black-and-white ink companion sheet so everyone can read together.</li>
+        <li>A parent tapping six dots into the reverse decoder to instantly recognize an unfamiliar Braille symbol on a homework page.</li>
+        <li>A classroom teacher comparing English and Swiss Standard German Braille, or fractions and algebra in Braille Math, side by side on a screen.</li>
+        <li>A piano teacher recording an eight-bar practice exercise on a laptop and handing their blind student a tactile A4 sheet two minutes later.</li>
+        <li>Anyone who is simply curious about how six raised dots can carry words, shorthand, math, and music across languages.</li>
+      </ul>
+      <hr>
+      <h2>Try BrailleDeck Today</h2>
+      <p>You do not need a Braille embosser, or even an installation, to explore BrailleDeck right now:</p>
+      <ul>
+        <li><strong>Launch BrailleDeck Live Online:</strong> <strong><a href="https://brailledeck.cloud.run" rel="noopener noreferrer"><code>https://brailledeck.cloud.run</code></a></strong> <em>(works directly in your browser on Mac, Windows, Linux, Chromebook, tablet, or phone, with direct desktop USB embossing in Chrome or Edge)</em></li>
+      </ul>
+      <p>Have a suggestion, spotted a quirky Braille rule, or want to share how you are using BrailleDeck in a classroom or home? Click the <strong>?</strong> feedback icon in the top bar (or <strong>Feedback</strong> in the footer) anytime to send a message directly.</p>
+      <p>Whether you have a Braille embosser waiting on your desk or just five minutes of curiosity, open a page, tap six dots, play a melody on your keyboard, and see how remarkably elegant six dots can be.</p>
+    </article>
+  </main>
+</body>
+</html>
