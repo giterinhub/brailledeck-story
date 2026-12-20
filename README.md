@@ -2,4 +2,4 @@
 
 Read the illustrated story online at [https://giterinhub.github.io/brailledeck-story/](https://giterinhub.github.io/brailledeck-story/).
 
-Launch the live web app at [https://brailledeck.cloud.run](https://brailledeck.cloud.run).
+Launch the live web app at [https://brailledeck.com](https://brailledeck.com).
